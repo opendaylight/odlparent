@@ -1,9 +1,9 @@
 --- target/assembly/bin/karaf.orig	2018-08-21 16:19:40.864484503 +0200
 +++ target/assembly/bin/karaf	2018-08-21 16:21:38.375026326 +0200
-@@ -181,6 +181,13 @@
+@@ -191,6 +191,13 @@
          KARAF_EXEC=""
      fi
-
+ 
 +    # Use /dev/urandom to avoid blocking on /dev/random
 +    # See http://www.2uo.de/myths-about-urandom/ to understand why this is safe (as long as your VM provisioning seeds
 +    # the PRNG)
@@ -14,24 +14,15 @@
      debug=false
      debugs=false
      nodebug=false
-@@ -282,8 +289,12 @@
+@@ -294,7 +301,11 @@
          fi
-
+ 
          if [ "${ROOT_INSTANCE_RUNNING}" = "false" ] || [ "${CHECK_ROOT_INSTANCE_RUNNING}" = "false" ] ; then
 +            # Using command line arguments as java arguments
 +            # (as opposed to arguments for $MAIN)
 +            # FIXME: document this in the user guide
-             if [ "${VERSION}" -gt "8" ]; then
-                 ${KARAF_EXEC} "${JAVA}" ${JAVA_OPTS} \
-+                    "$NON_BLOCKING_PRNG" \
-                     --add-reads=java.xml=java.logging \
-                     --patch-module java.base=lib/endorsed/org.apache.karaf.specs.locator-4.2.1.jar \
-                     --patch-module java.xml=lib/endorsed/org.apache.karaf.specs.java.xml-4.2.1.jar \
-@@ -313,6 +324,7 @@
-                     ${MAIN} "$@"
-             else
-                 ${KARAF_EXEC} "${JAVA}" ${JAVA_OPTS} \
-+                    "$NON_BLOCKING_PRNG" \
-                     -Djava.endorsed.dirs="${JAVA_ENDORSED_DIRS}" \
-                     -Djava.ext.dirs="${JAVA_EXT_DIRS}" \
-                     -Dkaraf.instances="${KARAF_HOME}/instances" \
+             ${KARAF_EXEC} "${JAVA}" ${JAVA_OPTS} \
++                "$NON_BLOCKING_PRNG" \
+                 --enable-native-access=ALL-UNNAMED \
+                 --add-opens java.base/java.security=ALL-UNNAMED \
+                 --add-opens java.base/java.net=ALL-UNNAMED \
