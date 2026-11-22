@@ -7,14 +7,14 @@
 -	<bundle start-level="30">mvn:org.bouncycastle/bcutil-jdk18on/1.87</bundle>
 -        <bundle start-level="30">mvn:org.bouncycastle/bcprov-jdk18on/1.87</bundle>
 -        <bundle start-level="30">mvn:org.bouncycastle/bcpkix-jdk18on/1.87</bundle>
-         <bundle start-level="30">mvn:org.apache.karaf.shell/org.apache.karaf.shell.ssh/4.4.13</bundle>
+         <bundle start-level="30">mvn:org.apache.karaf.shell/org.apache.karaf.shell.ssh/4.5.0</bundle>
      </feature>
 
 @@ -1461,7 +1458,6 @@
 
-     <feature name="spring-security-crypto-encryption" description="Advanced encryption support for Karaf security" version="4.4.13">
+     <feature name="spring-security-crypto-encryption" description="Advanced encryption support for Karaf security" version="4.5.0">
          <feature>jaas</feature>
 -        <bundle dependency="true" start-level="30">mvn:org.bouncycastle/bcprov-jdk18on/1.87</bundle>
-         <bundle dependency="true" start-level="30">mvn:org.apache.servicemix.bundles/org.apache.servicemix.bundles.spring-security-crypto/5.3.3.RELEASE_2</bundle>
-         <bundle start-level="30">mvn:org.apache.karaf.jaas/org.apache.karaf.jaas.spring-security-crypto/4.4.13</bundle>
+         <bundle dependency="true" start-level="30">wrap:mvn:org.springframework.security/spring-security-crypto/5.3.3.RELEASE$Export-Package=org.springframework.security.crypto.*;version="5.3.3.RELEASE"</bundle>
+         <bundle start-level="30">mvn:org.apache.karaf.jaas/org.apache.karaf.jaas.spring-security-crypto/4.5.0</bundle>
      </feature>
