@@ -1,0 +1,14 @@
+[
+   {
+      "runs_on" : "ubuntu-24.04",
+      "jdkVersion" : "21",
+      "mavenVersion" : "3.9.16",
+      "runOn" : "always"
+   },
+   {
+      "runs_on" : "ubuntu-24.04",
+      "jdkVersion" : "25",
+      "mavenVersion" : "3.10.3",
+      "runOn" : "master"
+   }
+]
