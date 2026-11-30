@@ -32,6 +32,7 @@ jobs:
       fail-fast: false
       matrix:
         GERRIT_BRANCH:
+          - "15.1.x"
           - "14.4.x"
     concurrency:
       # Shares the group gerrit-maven-merge.yaml uses, because job-level and
