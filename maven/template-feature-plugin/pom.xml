@@ -20,7 +20,7 @@
     <name>ODL :: odlparent :: ${project.artifactId}</name>
 
     <prerequisites>
-        <maven>3.9.5</maven>
+        <maven>3.10.2</maven>
     </prerequisites>
 
     <dependencies>
