@@ -1,0 +1,12 @@
+[
+   {
+      "jdkVersion" : "21",
+      "mavenVersion" : "3.9.16",
+      "runOn" : "always"
+   },
+   {
+      "jdkVersion" : "25",
+      "mavenVersion" : "3.10.3",
+      "runOn" : "master"
+   }
+]
