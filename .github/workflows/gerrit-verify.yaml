@@ -88,7 +88,7 @@ jobs:
       JDK_VERSION: "21"
       MVN_VERSION: "3.9.16"
       MVN_PROFILES: "docker"
-      MVN_PHASES: "clean install"
+      MVN_PHASES: "install"
       # yamllint disable rule:line-length
       MVN_OPTS: >-
         -Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=warn
