@@ -61,7 +61,7 @@ Plugin upgrades
 
 * jdepend-maven-plugin `2.2.1 → 2.3.0 <https://github.com/mojohaus/jdepend-maven-plugin/releases/tag/2.3.0>`__
 
-* maven-enforcer-plugin `3.6.3 → 3.7.9 <https://github.com/apache/maven-enforcer/releases/tag/enforcer-3.7.0>`__
+* maven-enforcer-plugin `3.6.3 → 3.7.0 <https://github.com/apache/maven-enforcer/releases/tag/enforcer-3.7.0>`__
 
 * maven-help-plugin `3.5.1 → 3.6.0 <https://github.com/apache/maven-help-plugin/releases/tag/maven-help-plugin-3.6.0>`__
 
