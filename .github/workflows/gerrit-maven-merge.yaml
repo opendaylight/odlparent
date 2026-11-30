@@ -113,7 +113,7 @@ jobs:
       # Empty on a scheduled run, where master is the only branch a
       # schedule can fire on.
       GERRIT_BRANCH: ${{ inputs.GERRIT_BRANCH || 'master' }}
-      JDK_VERSION: "21"
+      JDK_VERSION: "25"
       MVN_VERSION: "3.10.2"
       MVN_PHASES: "deploy"
       MVN_PARAMS: "-Dmerge"
