@@ -37,6 +37,8 @@ Third-party dependencies
   * `1.6.4 <https://logback.qos.ch/news.html#1.6.4>`__
   * `1.6.5 <https://logback.qos.ch/news.html#1.6.5>`__
 
+* Mockito `5.23.0 → 5.24.0 <https://github.com/mockito/mockito/releases/tag/v5.24.0>`__
+
 * Netty `4.2.18.Final → 4.2.19.Final <https://github.com/netty/netty/releases/tag/netty-4.2.19.Final>`__
 
 * slf4j 2.0.18 → 2.0.20, release notes:
