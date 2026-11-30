@@ -2,9 +2,72 @@
 ODL Parent release notes
 ========================
 
+Version 14.4.1
+--------------
+This is a bug-fix/feature upgrade from version 14.4.0.
+
+Third-party dependencies
+~~~~~~~~~~~~~~~~~~~~~~~~
+* Bouncy Castle `1.86 → 1.87 <https://github.com/bcgit/bc-java/blob/r1rv87/docs/releasenotes.md#211-version>`__
+
+* commons-lang3 3.20.0 → 3.22.0, release notes:
+  * `3.21.0 <https://commons.apache.org/proper/commons-lang/changes.html#a3.21.0>`__
+  * `3.22.0 <https://commons.apache.org/proper/commons-lang/changes.html#a3.22.0>`__
+
+* Error Prone 2.50.0 → 2.53.0, release notes:
+  * `2.51.0 <https://github.com/google/error-prone/releases/tag/v2.51.0>`__
+  * `2.52.0 <https://github.com/google/error-prone/releases/tag/v2.52.0>`__
+  * `2.53.0 <https://github.com/google/error-prone/releases/tag/v2.53.0>`__
+
+* Jackson `2.22.4 → 2.23.0 <https://github.com/FasterXML/jackson/wiki/Jackson-Release-2.23>`__
+
+* Karaf `4.4.12 → 4.4.13 <https://github.com/apache/karaf/releases/tag/karaf-4.4.13>`__
+
+* Mockito `5.24.0 → 5.25.0 <https://github.com/mockito/mockito/releases/tag/v5.25.0>`__
+
+* Netty 4.2.19.Final → 4.2.21.Final, release notes:
+  * `4.2.20.Final <https://github.com/netty/netty/releases/tag/netty-4.2.20.Final>`__
+  * `4.2.21.Final <https://github.com/netty/netty/releases/tag/netty-4.2.21.Final>`__
+
+* xmlunit `2.13.0 → 2.14.0 <https://github.com/xmlunit/xmlunit/releases/tag/v2.14.0>`__
+
+Plugin upgrades
+~~~~~~~~~~~~~~~
+* bnd-maven-plugin 7.3.0 → 7.5.0, release notes:
+  * `7.4.0 <https://github.com/bndtools/bnd/wiki/Changes-in-7.4.0>`__
+  * `7.5.0 <https://github.com/bndtools/bnd/wiki/Changes-in-7.5.0>`__
+
+* build-helper-maven-plugin 3.6.2 → 3.9.0, release notes:
+  * `3.7.0 <https://github.com/mojohaus/build-helper-maven-plugin/releases/tag/3.7.0>`__
+  * `3.8.0 <https://github.com/mojohaus/build-helper-maven-plugin/releases/tag/3.8.0>`__
+  * `3.9.0 <https://github.com/mojohaus/build-helper-maven-plugin/releases/tag/3.9.0>`__
+
+* exec-maven-plugin 3.6.4 → 3.8.0, release notes:
+  * `3.7.0 <https://github.com/mojohaus/exec-maven-plugin/releases/tag/3.7.0>`__
+  * `3.8.0 <https://github.com/mojohaus/exec-maven-plugin/releases/tag/3.8.0>`__
+
+* Jacoco Maven plugin `0.8.15 → 0.8.16 <https://github.com/jacoco/jacoco/releases/tag/v0.8.16>`__
+
+* jdepend-maven-plugin `2.2.1 → 2.3.0 <https://github.com/mojohaus/jdepend-maven-plugin/releases/tag/2.3.0>`__
+
+* maven-enforcer-plugin `3.6.3 → 3.7.0 <https://github.com/apache/maven-enforcer/releases/tag/enforcer-3.7.0>`__
+
+* maven-help-plugin `3.5.1 → 3.6.0 <https://github.com/apache/maven-help-plugin/releases/tag/maven-help-plugin-3.6.0>`__
+
+* maven-plugin-plugin `3.15.2 → 3.16.0 <https://github.com/apache/maven-plugin-tools/releases/tag/maven-plugin-tools-3.16.0>`__
+
+* properties-maven-plugin `1.3.1 → 1.4.0 <https://github.com/mojohaus/properties-maven-plugin/releases/tag/properties-maven-plugin-1.4.0>`__
+
+* versions-maven-plugin 2.23.0 → 2.25.3, release notes:
+  * `2.24.0 <https://github.com/mojohaus/versions/releases/tag/2.24.0>`__
+  * `2.25.0 <https://github.com/mojohaus/versions/releases/tag/2.25.0>`__
+  * `2.25.1 <https://github.com/mojohaus/versions/releases/tag/2.25.1>`__
+  * `2.25.2 <https://github.com/mojohaus/versions/releases/tag/2.25.2>`__
+  * `2.25.3 <https://github.com/mojohaus/versions/releases/tag/2.25.3>`__
+
 Version 14.4.0
 --------------
-This is a bug-fix/feature upgrade from version 15.0.2. Since this includes a minor version bump in Jackson, we get
+This is a bug-fix/feature upgrade from version 14.3.6. Since this includes a minor version bump in Jackson, we get
 a new minor version as well.
 
 Bug fixes
