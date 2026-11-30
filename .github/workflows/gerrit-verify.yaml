@@ -71,8 +71,28 @@ jobs:
       - name: Allow replication
         run: sleep 10s
 
-  maven-verify:
+  matrix-prep:
     needs: prepare
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.set-matrix.outputs.matrix }}
+    steps:
+      # yamllint disable-line rule:line-length
+      - uses: lfreleng-actions/checkout-gerrot-change-action@878dd5375e7409b59acabbb629acf76e4dd4dcb6 # v1.4.0
+        with:
+          ref: master
+      - id: set-matrix
+        run: |
+          branchName=$(echo '${{ github.ref }}' | sed 's,refs/heads/,,g')
+          matrix=$(jq --arg branchName "$branchName" 'map(
+              . | select((.runOn==$branchName) or (.runOn=="always"))
+          )' .github/workflows/gerrit-verify-matrix.json)
+          echo "matrix={\"include\":$(echo $matrix)}" >> "$GITHUB_OUTPUT"
+
+  maven-verify:
+    needs: matrix-prep
+    strategy:
+      matrix: ${{ fromJson(needs.matrix-prep.outputs.matrix) }}
     # yamllint disable-line rule:line-length
     uses: lfit/releng-reusable-workflows/.github/workflows/compose-maven-verify.yaml@9ac4c7573b04aed4389533c157d6d92c1f789b39 # v0.13.1
     with:
@@ -85,8 +105,8 @@ jobs:
       GERRIT_PATCHSET_REVISION: ${{ inputs.GERRIT_PATCHSET_REVISION }}
       GERRIT_PROJECT: ${{ inputs.GERRIT_PROJECT }}
       GERRIT_REFSPEC: ${{ inputs.GERRIT_REFSPEC }}
-      JDK_VERSION: "21"
-      MVN_VERSION: "3.9.16"
+      JDK_VERSION: ${{ matrix.jdkVersion }}
+      MVN_VERSION: ${{ matrix.mavenVersion }}
       MVN_PROFILES: "docker"
       MVN_PHASES: "install"
       # yamllint disable rule:line-length
