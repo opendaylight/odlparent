@@ -76,6 +76,12 @@
            https://github.com/spotbugs/spotbugs/issues/2933. Causes false positives with readResolve()d singletons.
       -->
       <Bug pattern="SING_SINGLETON_IMPLEMENTS_SERIALIZABLE"/>
+
+      <!--
+          Overly-aggressive in that it would require leaking @SuppressWarnings to places where we want user to plug
+          in code which is allowed to throw any Exception.
+      -->
+      <Bug pattern="THROWS_METHOD_THROWS_CLAUSE_BASIC_EXCEPTION"/>
     </Or>
   </Match>
 </FindBugsFilter>
