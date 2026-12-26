@@ -41,11 +41,6 @@
                 <version>${karaf.version}</version>
             </dependency>
             <dependency>
-                <groupId>org.apache.karaf.features</groupId>
-                <artifactId>framework</artifactId>
-                <version>${karaf.version}</version>
-            </dependency>
-            <dependency>
                 <groupId>org.bouncycastle</groupId>
                 <artifactId>bcpkix-jdk18on</artifactId>
             </dependency>
@@ -257,11 +252,6 @@
                         <feature>scr</feature>
                         <feature>log</feature>
                         <feature>system</feature>
-                        <!-- disable shell by default-->
-                        <!-- <feature>shell</feature>-->
-                        <feature>feature</feature>
-                        <feature>deployer</feature>
-                        <feature>wrap</feature>
                         <feature>aries-blueprint</feature>
                         <feature>eventadmin</feature>
                     </startupFeatures>
