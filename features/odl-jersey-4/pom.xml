@@ -16,10 +16,10 @@
         <relativePath>../../template-feature-parent/pom.xml</relativePath>
     </parent>
 
-    <artifactId>odl-jersey-2</artifactId>
+    <artifactId>odl-jersey-4</artifactId>
     <packaging>feature</packaging>
-    <name>OpenDaylight :: Jersey 2.x</name>
-    <description>Jersey 2.x</description>
+    <name>OpenDaylight :: Jersey 4.x</name>
+    <description>Jersey 4.x</description>
 
     <dependencies>
         <dependency>
