@@ -99,7 +99,7 @@
 
         <dependency>
             <groupId>${project.groupId}</groupId>
-            <artifactId>odl-jersey-2</artifactId>
+            <artifactId>odl-jersey-4</artifactId>
             <classifier>features</classifier>
             <type>xml</type>
         </dependency>
