@@ -22,12 +22,15 @@
      fi
  }
  
-@@ -281,11 +281,20 @@
+@@ -281,11 +281,23 @@
  
  setupDefaults() {
      DEFAULT_JAVA_OPTS="-XX:+UnlockDiagnosticVMOptions "
 +    DEFAULT_JAVA_OPTS="$DEFAULT_JAVA_OPTS -XX:+HeapDumpOnOutOfMemoryError"
 +    DEFAULT_JAVA_OPTS="$DEFAULT_JAVA_OPTS -XX:+DisableExplicitGC"
++    if [ "${VERSION}" -lt "27" ]; then
++        DEFAULT_JAVA_OPTS="$DEFAULT_JAVA_OPTS -XX:+UseCompactObjectHeaders"
++    fi
  
      setupVendorSepcifics
  
