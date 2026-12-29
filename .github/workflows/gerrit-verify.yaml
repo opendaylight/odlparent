@@ -77,16 +77,25 @@ jobs:
     outputs:
       matrix: ${{ steps.set-matrix.outputs.matrix }}
     steps:
-      # yamllint disable-line rule:line-length
-      - uses: lfreleng-actions/checkout-gerrit-change-action@878dd5375e7409b59acabbb629acf76e4dd4dcb6 # v1.4.0
-        with:
-          ref: master
       - id: set-matrix
         run: |
           branchName=$(echo '${{ github.ref }}' | sed 's,refs/heads/,,g')
-          matrix=$(jq --arg branchName "$branchName" 'map(
+          matrix=$(cat <<EOF
+            [
+               {
+                  "jdkVersion" : "21",
+                  "mavenVersion" : "3.9.16",
+                  "runOn" : "always"
+               },
+               {
+                  "jdkVersion" : "25",
+                  "mavenVersion" : "3.10.3",
+                  "runOn" : "master"
+               }
+            ]
+            EOF | jq --arg branchName "$branchName" 'map(
               . | select((.runOn==$branchName) or (.runOn=="always"))
-          )' .github/workflows/gerrit-verify-matrix.json)
+            )')
           echo "matrix={\"include\":$matrix}" >> "$GITHUB_OUTPUT"
 
   maven-verify:
