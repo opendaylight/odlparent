@@ -78,7 +78,7 @@ jobs:
       matrix: ${{ steps.set-matrix.outputs.matrix }}
     steps:
       # yamllint disable-line rule:line-length
-      - uses: lfreleng-actions/checkout-gerrot-change-action@878dd5375e7409b59acabbb629acf76e4dd4dcb6 # v1.4.0
+      - uses: lfreleng-actions/checkout-gerrit-change-action@878dd5375e7409b59acabbb629acf76e4dd4dcb6 # v1.4.0
         with:
           ref: master
       - id: set-matrix
