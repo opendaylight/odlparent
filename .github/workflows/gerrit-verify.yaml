@@ -56,6 +56,8 @@ permissions:
 jobs:
   prepare:
     runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.set-matrix.outputs.matrix }}
     steps:
       - name: Clear votes
         # yamllint disable-line rule:line-length
@@ -70,14 +72,8 @@ jobs:
           vote-type: clear
       - name: Allow replication
         run: sleep 10s
-
-  matrix-prep:
-    needs: prepare
-    runs-on: ubuntu-24.04
-    outputs:
-      matrix: ${{ steps.set-matrix.outputs.matrix }}
-    steps:
-      - id: set-matrix
+      - name: Set Maven matrix
+        id: set-matrix
         run: |
           cat << 'EOF' > matrix.json
           [
@@ -104,9 +100,9 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
   maven-verify:
-    needs: matrix-prep
+    needs: prepare
     strategy:
-      matrix: ${{ fromJson(needs.matrix-prep.outputs.matrix) }}
+      matrix: ${{ fromJson(needs.prepare.outputs.matrix) }}
     # yamllint disable-line rule:line-length
     uses: lfit/releng-reusable-workflows/.github/workflows/compose-maven-verify.yaml@9ac4c7573b04aed4389533c157d6d92c1f789b39 # v0.13.1
     with:
