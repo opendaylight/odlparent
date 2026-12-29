@@ -97,7 +97,11 @@ jobs:
           matrix=$(jq --arg branchName "$branchName" 'map(
               . | select((.runOn==$branchName) or (.runOn=="always"))
           )' matrix.json)
-          echo "matrix={\"include\":$matrix}" >> "$GITHUB_OUTPUT"
+          {
+            echo 'matrix<<EOF'
+            echo "{\"include\":$matrix}"
+            echo EOF
+          } >> "$GITHUB_OUTPUT"
 
   maven-verify:
     needs: matrix-prep
