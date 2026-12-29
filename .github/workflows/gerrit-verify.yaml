@@ -83,10 +83,24 @@ jobs:
           ref: master
       - id: set-matrix
         run: |
+          cat << 'EOF' > matrix.json
+          [
+             {
+                "jdkVersion" : "21",
+                "mavenVersion" : "3.9.16",
+                "runOn" : "always"
+             },
+             {
+                "jdkVersion" : "25",
+                "mavenVersion" : "3.10.3",
+                "runOn" : "master"
+             }
+          ]
+          EOF
           branchName=$(echo '${{ github.ref }}' | sed 's,refs/heads/,,g')
           matrix=$(jq --arg branchName "$branchName" 'map(
               . | select((.runOn==$branchName) or (.runOn=="always"))
-          )' .github/workflows/gerrit-verify-matrix.json)
+          )' matrix.json)
           echo "matrix={\"include\":$matrix}" >> "$GITHUB_OUTPUT"
 
   maven-verify:
